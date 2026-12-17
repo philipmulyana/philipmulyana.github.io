@@ -82,7 +82,7 @@ function pmSubmit(e) {
 
     const r = pmCalc(monthlyCost, currentAge);
     pmPost({
-        action: 'website_calc',
+        action: 'website_calc_mapan',
         calculator: 'pension_mapan',
         campaign: PM_CAMPAIGN,
         source: 'pensiun-mapan',
@@ -112,7 +112,6 @@ function pmSubmit(e) {
         <a class="button" id="pm-call" href="${PM_BOOKING_URL}" target="_blank" rel="noopener" data-forward-attribution>Ngobrol 10 Menit</a>
       </div>`;
     done.hidden = false;
-    $pm('pm-call').addEventListener('click', () => pmPost({ action: 'funnel_event', calculator: 'pension_mapan', campaign: PM_CAMPAIGN, event: 'first_call_click', session_id: pmSessionId() }));
     done.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -120,5 +119,4 @@ document.addEventListener('DOMContentLoaded', () => {
     const cost = $pm('pm-monthly-cost');
     cost.addEventListener('input', () => pmFormatInput(cost));
     $pm('pm-form').addEventListener('submit', pmSubmit);
-    pmPost({ action: 'funnel_event', calculator: 'pension_mapan', campaign: PM_CAMPAIGN, event: 'page_view', session_id: pmSessionId() });
 });
