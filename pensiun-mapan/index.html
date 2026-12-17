@@ -1,100 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator Dana Pensiun, Mapan Talks — Philip Mulyana</title>
-    <meta name="robots" content="noindex, nofollow">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="/js/pixel.js"></script>
-    <script>
-        tailwind.config = {
-            theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } }
-        }
-    </script>
-    <style>
-        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
-        .fade-up.animate-in { opacity: 1; transform: translateY(0); }
-    </style>
-    <meta name="description" content="Hitung berapa biaya hidup bulananmu nanti saat pensiun. Kalkulator dari sesi Mapan Talks bersama Prudential.">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="id_ID">
-    <meta property="og:title" content="Kalkulator Dana Pensiun — Mapan Talks">
-    <meta property="og:description" content="Hitung berapa biaya hidup bulananmu nanti saat pensiun.">
-    <meta property="og:url" content="https://philipmulyana.com/pensiun-mapan/">
-    <meta property="og:image" content="https://philipmulyana.com/assets/homepage/profile-photo.webp">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Dana Pensiun, Mapan Talks | Philip Mulyana</title>
+  <meta name="description" content="Hitung berapa biaya hidup bulananmu nanti saat pensiun. Kalkulator dari sesi Mapan Talks bersama Prudential.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/assets/homepage/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/homepage/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site/site.css?v=20260919-consultation-approved">
+  <link rel="stylesheet" href="/assets/site/tool.css?v=20261108">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Kalkulator Dana Pensiun | Mapan Talks">
+  <meta property="og:description" content="Hitung berapa biaya hidup bulananmu nanti saat pensiun.">
+  <meta property="og:url" content="https://philipmulyana.com/pensiun-mapan/">
+  <meta property="og:image" content="https://philipmulyana.com/assets/homepage/profile-photo.webp">
+  <script src="/js/sanitize-attribution.js"></script>
+  <script src="/js/pixel.js"></script>
 </head>
-<body class="bg-white text-black font-sans antialiased">
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <header class="site-header">
+    <div class="container navigation">
+      <a class="brand" href="/" aria-label="Philip Mulyana — Homepage"><img src="/assets/homepage/logo-white.png" alt="Philip Mulyana" width="1443" height="1181"></a>
+      <nav aria-label="Navigasi utama"><a href="/consultation.html">Konsultasi Asuransi</a></nav>
+    </div>
+  </header>
 
-    <div id="navbar-placeholder"></div>
-
-    <!-- Header -->
-    <section class="pt-28 pb-8 px-6">
-        <div class="max-w-2xl mx-auto">
-            <span class="text-xs text-emerald-600 font-medium uppercase tracking-wider block">Mapan Talks</span>
-            <h1 class="text-3xl md:text-4xl font-black mt-1">Kalkulator Dana Pensiun</h1>
-            <p class="text-gray-500 text-sm mt-3">Terima kasih sudah ikut sesi Mapan Talks bersama Prudential. Isi dua pertanyaan singkat, dan kamu akan tahu berapa biaya hidup bulananmu nanti saat pensiun.</p>
-        </div>
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container">
+        <span class="eyebrow">Mapan Talks</span>
+        <h1>Nanti saat pensiun, biaya hidup kamu berapa per bulan?</h1>
+        <p>Terima kasih sudah ikut sesi Mapan Talks bersama Prudential. Isi dua angka, dan hasilnya kami kirim ke email kamu.</p>
+        <div class="tool-meta"><span>Gratis</span><span>1 menit</span><span>Asumsi pensiun usia 55, inflasi 5% per tahun</span></div>
+      </div>
     </section>
 
-    <!-- Calculator -->
-    <section class="px-6 pb-16 fade-up">
-        <div class="max-w-2xl mx-auto">
-            <div id="pm-form" class="bg-gray-50 rounded-3xl p-8 md:p-10">
-                <div class="space-y-5">
-                    <div>
-                        <label for="pm-monthly-cost" class="block text-sm font-medium text-gray-700 mb-1">Estimasi Biaya Hidup Bulanan Sekarang *</label>
-                        <p class="text-xs text-gray-400 mb-2">Termasuk makan, transportasi, cicilan, hiburan, dll. Belum tahu pasti? Pakai estimasi: <strong>single ~Rp 5-8jt</strong>, <strong>family ~Rp 10-15jt</strong>, <strong>lifestyle premium ~Rp 25jt+</strong>.</p>
-                        <input type="text" id="pm-monthly-cost" inputmode="numeric" placeholder="e.g. 10,000,000"
-                            class="formatted-number w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-black focus:ring-0 focus:outline-none transition-colors text-sm">
-                    </div>
-                    <div>
-                        <label for="pm-age" class="block text-sm font-medium text-gray-700 mb-1">Usia Sekarang *</label>
-                        <p class="text-xs text-gray-400 mb-2">Asumsi pensiun di usia 55.</p>
-                        <input type="number" id="pm-age" min="18" max="54" placeholder="e.g. 30"
-                            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-black focus:ring-0 focus:outline-none transition-colors text-sm">
-                    </div>
+    <section class="tool-main">
+      <div class="tool-wrap">
+        <form class="tool-card" id="pm-form" novalidate>
+          <h2>Data singkat</h2>
+          <p class="tool-sub">Pakai perkiraan aja.</p>
 
-                    <div class="pt-4 border-t border-gray-200">
-                        <p class="text-sm font-medium text-gray-700 mb-1">Ke mana hasilnya dikirim?</p>
-                        <p class="text-xs text-gray-400 mb-3">Hasil langsung muncul di halaman ini dan juga dikirim ke email kamu.</p>
-                        <div class="space-y-3">
-                            <input type="text" id="pm-nama" placeholder="Nama kamu" autocomplete="name"
-                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-black focus:ring-0 focus:outline-none transition-colors text-sm">
-                            <input type="email" id="pm-email" placeholder="Email kamu" autocomplete="email"
-                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-black focus:ring-0 focus:outline-none transition-colors text-sm">
-                            <input type="tel" id="pm-whatsapp" placeholder="Nomor WhatsApp (e.g. 081234567890)" autocomplete="tel"
-                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-black focus:ring-0 focus:outline-none transition-colors text-sm">
-                        </div>
-                    </div>
+          <div class="field">
+            <label for="pm-monthly-cost">Biaya hidup bulanan sekarang</label>
+            <p class="hint">Termasuk makan, transportasi, cicilan, hiburan, dll. Belum tahu pasti? Single ±Rp5–8 juta, keluarga ±Rp10–15 juta, gaya hidup premium Rp25 juta+.</p>
+            <input type="text" id="pm-monthly-cost" class="formatted-number" inputmode="numeric" placeholder="Contoh: 10.000.000" required>
+          </div>
 
-                    <label class="flex items-start gap-3 cursor-pointer p-4 bg-white rounded-xl border border-gray-200 hover:border-gray-400 transition-colors">
-                        <input type="checkbox" id="pm-consent" class="mt-0.5 w-5 h-5 accent-black flex-shrink-0">
-                        <span class="text-sm text-gray-700 leading-relaxed">
-                            Saya setuju Philip Mulyana menghubungi saya via WhatsApp/email, termasuk untuk mengirimkan hasil perhitungan ini.
-                        </span>
-                    </label>
+          <div class="field">
+            <label for="pm-age">Usia kamu sekarang</label>
+            <input type="number" id="pm-age" inputmode="numeric" min="18" max="54" placeholder="Contoh: 30" required>
+          </div>
 
-                    <button onclick="calculatePensiunMapan()" id="pm-submit"
-                        class="w-full bg-black text-white py-3 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors">
-                        Lihat Hasil
-                    </button>
-                    <p id="pm-error" class="text-red-500 text-xs text-center hidden"></p>
-                </div>
-            </div>
+          <h2 style="margin-top:12px">Hasilnya dikirim ke mana?</h2>
+          <p class="tool-sub">Rinciannya kami kirim ke email kamu.</p>
 
-            <!-- Results -->
-            <div id="pm-results" class="hidden mt-6 bg-white border border-gray-200 rounded-3xl p-8 md:p-10"></div>
-        </div>
+          <div class="field"><label for="pm-nama">Nama</label><input type="text" id="pm-nama" autocomplete="name" placeholder="Nama kamu"></div>
+          <div class="field"><label for="pm-email">Email</label><input type="email" id="pm-email" autocomplete="email" placeholder="nama@email.com"></div>
+          <div class="field"><label for="pm-whatsapp">Nomor WhatsApp</label><input type="tel" id="pm-whatsapp" autocomplete="tel" inputmode="tel" placeholder="Contoh: 0812 3456 7890"></div>
+
+          <label class="consent"><input type="checkbox" id="pm-consent"><span>Saya setuju Philip Mulyana menghubungi saya lewat WhatsApp/email, termasuk untuk mengirimkan hasil perhitungan ini. Lihat <a href="/privacy-policy/">kebijakan privasi</a>.</span></label>
+
+          <p class="tool-error" id="pm-error" hidden></p>
+          <button type="submit" class="button button-red" id="pm-submit">Kirim hasilnya ke email saya</button>
+        </form>
+
+        <div id="pm-done" hidden></div>
+      </div>
     </section>
+  </main>
 
-    <div id="footer-placeholder"></div>
-
-    <script src="/js/main.js"></script>
-    <script src="/js/pensiun-mapan.js?v=1"></script>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><img src="/assets/homepage/logo-white.png" alt="Philip Mulyana" width="1443" height="1181" loading="lazy"><p>Tools memberi gambaran awal, bukan keputusan akhir.</p></div>
+      <div><h2>Belajar</h2><a href="/blog.html">Artikel</a><a href="/tools/">Tools</a><a href="/product/dana-kuliah/">Online Course</a></div>
+      <div><h2>Konsultasi</h2><a href="/consultation.html">Konsultasi Asuransi</a><a href="https://leaf.id/jadwal/first-call" data-forward-attribution>First Call</a></div>
+      <div><h2>Tentang</h2><a href="/about.html">Tentang Philip</a><a href="/privacy-policy/">Kebijakan Privasi</a></div>
+    </div>
+  </footer>
+  <script src="/js/site.js" defer></script>
+  <script src="/js/pensiun-mapan.js?v=2" defer></script>
 </body>
 </html>
