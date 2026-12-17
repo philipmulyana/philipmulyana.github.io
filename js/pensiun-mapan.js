@@ -11,12 +11,14 @@ const PM_BOOKING_URL = 'https://leaf.id/jadwal/first-call';
 const $pm = (id) => document.getElementById(id);
 
 function pmSessionId() {
-    let sid = sessionStorage.getItem('calc_session_id');
-    if (!sid) {
-        sid = (crypto.randomUUID && crypto.randomUUID()) || (Date.now() + '-' + Math.random().toString(36).slice(2));
-        sessionStorage.setItem('calc_session_id', sid);
-    }
-    return sid;
+    try {
+        let sid = sessionStorage.getItem('calc_session_id');
+        if (!sid) {
+            sid = (crypto.randomUUID && crypto.randomUUID()) || (Date.now() + '-' + Math.random().toString(36).slice(2));
+            sessionStorage.setItem('calc_session_id', sid);
+        }
+        return sid;
+    } catch (e) { return ''; }
 }
 
 function pmPost(body) {
